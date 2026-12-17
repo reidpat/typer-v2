@@ -1,38 +1,64 @@
-# sv
+# Typer
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A typing tutor. A small AI model running on your own machine, through
+[Ollama](https://ollama.com), writes each practice passage. After a lesson with
+mistakes, the next lesson is a drill on the keys you missed. Your WPM and
+accuracy are compared with your average, which is kept in your browser.
 
-## Creating a project
+## Requirements
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Node.js 18.13 or newer (20 or 22 recommended)
+- [Ollama](https://ollama.com/download)
 
-```bash
-# create a new project in the current directory
-npx sv create
+## Setup
 
-# create a new project in my-app
-npx sv create my-app
-```
+1. Pull a model. The default is `llama3.2:3b` (about 2 GB, runs fine on a CPU):
 
-## Developing
+   ```bash
+   ollama pull llama3.2:3b
+   ```
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+   Make sure Ollama is running: the desktop app starts it, or run `ollama serve`.
 
-```bash
-npm run dev
+2. Install and start the app:
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+   ```bash
+   npm install
+   npm run dev -- --open
+   ```
+
+3. Go to `/type` and start typing. Press `Esc` to skip to a new lesson.
+
+If Ollama isn't running or the model isn't installed, the app still works: it
+shows a built-in passage and a message that says what to fix.
+
+## Configuration
+
+Copy `.env.example` to `.env` to change these:
+
+| Variable       | Default                  | Meaning                     |
+| -------------- | ------------------------ | --------------------------- |
+| `OLLAMA_URL`   | `http://127.0.0.1:11434` | Where Ollama is listening   |
+| `OLLAMA_MODEL` | `llama3.2:3b`            | Which pulled model to use   |
+
+Other small models that work: `llama3.2:1b` (fastest), `qwen2.5:3b`, `gemma3:4b`.
+
+## How it works
+
+- `src/routes/api/lesson/+server.js` is the only place that talks to Ollama, so
+  the browser never calls the model directly.
+- `src/lib/server/lessons.js` holds the prompt, cleans up the model's reply into
+  plain keyboard characters, builds key drills, and has the built-in passages.
+- `src/lib/components/TypingLesson.svelte` handles typing. A wrong key sends you
+  back to the start of the word.
 
 ## Building
 
-To create a production version of your app:
-
 ```bash
 npm run build
+npm run preview
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+`npm run preview` serves the production build locally. To host it elsewhere,
+swap `@sveltejs/adapter-auto` for an [adapter](https://svelte.dev/docs/kit/adapters)
+that fits, such as `@sveltejs/adapter-node`.
