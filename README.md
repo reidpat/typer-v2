@@ -7,7 +7,7 @@ accuracy are compared with your average, which is kept in your browser.
 
 ## Requirements
 
-- Node.js 18.13 or newer (20 or 22 recommended)
+- Node.js 22.17 or newer (`npm install` stops with an error on older versions)
 - [Ollama](https://ollama.com/download)
 
 ## Setup
@@ -34,7 +34,9 @@ shows a built-in passage and a message that says what to fix.
 
 ## Configuration
 
-Copy `.env.example` to `.env` to change these:
+Copy `.env.example` to `.env` (or set them in your shell) to change these.
+They are declared and checked in `src/env.js`; an invalid `OLLAMA_URL` stops the
+server at startup with a message saying why.
 
 | Variable       | Default                  | Meaning                     |
 | -------------- | ------------------------ | --------------------------- |
@@ -60,5 +62,7 @@ npm run preview
 ```
 
 `npm run preview` serves the production build locally. To host it elsewhere,
-swap `@sveltejs/adapter-auto` for an [adapter](https://svelte.dev/docs/kit/adapters)
-that fits, such as `@sveltejs/adapter-node`.
+swap `@sveltejs/adapter-auto` in `vite.config.js` for an
+[adapter](https://svelte.dev/docs/kit/adapters) that fits, such as
+`@sveltejs/adapter-node`. (SvelteKit 3 has no `svelte.config.js`; its settings
+live in the `sveltekit()` plugin in `vite.config.js`.)

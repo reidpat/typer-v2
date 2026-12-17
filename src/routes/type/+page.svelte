@@ -1,8 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
-	import TypingLesson from '$lib/components/TypingLesson.svelte';
-	import Stats from '$lib/components/Stats.svelte';
-	import { averages, readHistory, saveLesson } from '$lib/history.js';
+	import TypingLesson from '#lib/components/TypingLesson.svelte';
+	import Stats from '#lib/components/Stats.svelte';
+	import { averages, readHistory, saveLesson } from '#lib/history.js';
 
 	let lesson = $state(null); // { text, source, warning? }
 	let loading = $state(false);

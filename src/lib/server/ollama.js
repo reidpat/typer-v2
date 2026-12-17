@@ -1,24 +1,15 @@
-import { env } from '$env/dynamic/private';
-
-export const DEFAULT_URL = 'http://127.0.0.1:11434';
-export const DEFAULT_MODEL = 'llama3.2:3b';
+import { OLLAMA_MODEL, OLLAMA_URL } from '$app/env/private';
 
 /** An error whose message is safe and useful to show to the person typing. */
 export class OllamaError extends Error {}
-
-export function ollamaConfig() {
-	return {
-		url: (env.OLLAMA_URL || DEFAULT_URL).replace(/\/+$/, ''),
-		model: env.OLLAMA_MODEL || DEFAULT_MODEL
-	};
-}
 
 /**
  * Send one system + user message to Ollama's chat API and return the reply text.
  * @param {{ system: string, prompt: string, maxTokens?: number, temperature?: number }} request
  */
 export async function chat({ system, prompt, maxTokens = 160, temperature = 0.8 }) {
-	const { url, model } = ollamaConfig();
+	const url = OLLAMA_URL;
+	const model = OLLAMA_MODEL;
 
 	let res;
 	try {
