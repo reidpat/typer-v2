@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { chat, OllamaError } from '$lib/server/ollama.js';
-import { buildDrill, cleanLesson, fallbackPassage, proseRequest } from '$lib/server/lessons.js';
+import { chat, OllamaError } from '#lib/server/ollama.js';
+import { buildDrill, cleanLesson, fallbackPassage, proseRequest } from '#lib/server/lessons.js';
 
 /**
  * POST { mode: 'prose' | 'drill', focus?: string[] }

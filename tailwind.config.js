@@ -1,13 +1,12 @@
-import typography from '@tailwindcss/typography';
-import daisyui from "daisyui"
+import daisyui from 'daisyui';
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/**/*.{html,js,svelte,ts}'],
+	content: ['./src/**/*.{html,js,svelte,ts}'],
 
-  theme: {
-    extend: {}
-  },
+	theme: {
+		extend: {}
+	},
 
-  plugins: [typography, daisyui]
+	plugins: [daisyui]
 };
